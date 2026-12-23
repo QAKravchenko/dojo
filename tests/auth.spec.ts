@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+test.use({ storageState: { cookies: [], origins: [] } });
+
 test.describe('New user registration', () => {
     test('Successful registration with valid data', async ({ page }) => {
         const timestamp = Date.now();
@@ -7,7 +9,7 @@ test.describe('New user registration', () => {
         const email = `qa_${timestamp}@gmail.com`;
 
         await page.goto('');
-        await expect(page).toHaveURL('http://104.168.59.50/articles');
+        await expect(page).toHaveURL('https://qadojo.fyi/articles');
         await expect(page.getByTestId('nav-sign-up')).toBeVisible();
         await page.getByTestId('nav-sign-up').click();
         await expect(page).toHaveURL(/.*\/articles/);
@@ -26,13 +28,13 @@ test.describe('New user registration', () => {
 
     test('Registration with existed email', async ({page}) => {
         await page.goto('');
-        await expect(page).toHaveURL('http://104.168.59.50/articles');
+        await expect(page).toHaveURL('https://qadojo.fyi/articles');
         await page.getByTestId('nav-sign-up').click();
         await expect(page).toHaveURL('/articles/register');
 
         await page.getByTestId('auth-username').fill('Svyatoslav');
         await expect(page.getByTestId('auth-username')).toHaveValue('Svyatoslav');
-        await page.getByTestId('auth-email').fill('qa@gmail.com');
+        await page.getByTestId('auth-email').fill('olena@example.com');
         await page.getByTestId('auth-password').fill('Testing1');
         await page.getByTestId('register-confirm-password').fill('Testing1');
         await page.getByTestId('register-terms').check();
@@ -43,7 +45,7 @@ test.describe('New user registration', () => {
 
     test('Registration with empty "Email" field', async ({page}) => {
         await page.goto('/register');
-        await expect(page).toHaveURL('http://104.168.59.50/articles/register');
+        await expect(page).toHaveURL('https://qadojo.fyi/articles/register');
         
         await page.getByTestId('auth-username').fill('Svyatoslav');
         await page.getByTestId('auth-email').fill('');
@@ -59,19 +61,19 @@ test.describe('New user registration', () => {
 test.describe('Login', () => {
     test('Successful login with existed user', async ({page}) => {
         await page.goto('/login');
-        await expect(page).toHaveURL('http://104.168.59.50/articles/login');
+        await expect(page).toHaveURL('https://qadojo.fyi/articles/login');
 
-        await page.getByTestId('auth-email').fill('qakravchenko@gmail.com');
-        await page.getByTestId('auth-password').fill('Testing1');
+        await page.getByTestId('auth-email').fill('olena@example.com');
+        await page.getByTestId('auth-password').fill('password');
         await page.getByTestId('auth-submit').click();     
 
         await expect(page).toHaveURL('/articles');
-        await expect(page.getByTestId('nav-profile')).toContainText('Svyatoslav');
+        await expect(page.getByTestId('nav-profile')).toContainText('olena');
     });
 
     test('Login with invalid password', async ({page}) => {
         await page.goto('/login');
-        await expect(page).toHaveURL('http://104.168.59.50/articles/login');
+        await expect(page).toHaveURL('https://qadojo.fyi/articles/login');
 
         await page.getByTestId('auth-email').fill('qakravchenko@gmail.com');
         await page.getByTestId('auth-password').fill('testing1');
@@ -82,7 +84,7 @@ test.describe('Login', () => {
 
     test('Login with not registered user', async ({page}) => {
         await page.goto('/login');
-        await expect(page).toHaveURL('http://104.168.59.50/articles/login');
+        await expect(page).toHaveURL('https://qadojo.fyi/articles/login');
 
         await page.getByTestId('auth-email').fill('somebody@gmail.com');
         await expect(page.getByTestId('auth-email')).toHaveValue('somebody@gmail.com');
