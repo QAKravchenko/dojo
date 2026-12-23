@@ -12,7 +12,8 @@ export default async function globalSetup(): Promise<void> {
 
   try {
     const context = await browser.newContext({
-      baseURL: 'http://104.168.59.50/articles',
+      baseURL: 'https://qadojo.fyi/articles',
+      ignoreHTTPSErrors: true,
     });
     const page = await context.newPage();
     const articlesPage = new ArticlesPage(page);
@@ -22,7 +23,7 @@ export default async function globalSetup(): Promise<void> {
     await articlesPage.login('olena@example.com', 'password');
 
     // 2. Дочікуємося надійних ознак завершення авторизації (UI + токен у localStorage)
-    await expect(page).toHaveURL('http://104.168.59.50/articles');
+    await expect(page).toHaveURL('https://qadojo.fyi/articles');
     await expect(articlesPage.userProfileNavLink).toBeVisible();
     await expect(articlesPage.newArticleNavLink).toBeVisible();
     await page.waitForFunction(() => Boolean(window.localStorage.getItem('qa-dojo.token')));

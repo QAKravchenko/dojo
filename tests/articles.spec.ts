@@ -22,7 +22,7 @@ test.describe('QA Dojo - Articles Login & Search', () => {
         await articlesPage.login(testData.userEmail, testData.userPassword);
 
         // Проверяем, что произошел редирект обратно на страницу /articles
-        await expect(page).toHaveURL('http://104.168.59.50/articles');
+        await expect(page).toHaveURL('https://qadojo.fyi/articles');
         // Проверяем, что в шапке появились ссылка на профиль пользователя и кнопка "New article"
         await expect(articlesPage.userProfileNavLink).toBeVisible();
         await expect(articlesPage.newArticleNavLink).toBeVisible();

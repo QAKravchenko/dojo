@@ -4,7 +4,7 @@ test.use({ storageState: { cookies: [], origins: [] } });
 
 // 1. Функция авторизации на Dojo
 async function login(page: Page, email: string, password: string) {
-  await page.goto('http://104.168.59.50/articles');
+  await page.goto('https://qadojo.fyi/articles');
   await page.getByTestId('nav-sign-in').click();
   await page.getByTestId('auth-email').fill(email);
   await page.getByTestId('auth-password').fill(password);
@@ -90,7 +90,7 @@ test.describe.serial('Создание 10 статей и проверка Your 
 
   test('3. Проверьте Your Feed', async () => {
     // Открываем личную ленту Your Feed
-    await page.goto('http://104.168.59.50/articles');
+    await page.goto('https://qadojo.fyi/articles');
     await page.getByTestId('feed-tab-your').click();
     await expect(page.getByTestId('feed-tab-your')).toHaveAttribute('data-active', 'true');
 

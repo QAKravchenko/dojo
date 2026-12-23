@@ -1,7 +1,7 @@
 import { type Page, type Locator } from '@playwright/test';
 
 /**
- * Page Object для раздела статей QA Dojo (http://104.168.59.50/articles)
+ * Page Object для раздела статей QA Dojo (https://qadojo.fyi/articles)
  * Содержит локаторы и методы для авторизации и поиска статей.
  */
 export class ArticlesPage {
@@ -18,10 +18,12 @@ export class ArticlesPage {
     readonly signInSubmitButton: Locator;
 
     // Поиск и фильтрация статей (/articles)
+    readonly globalFeedTab: Locator;
     readonly searchInput: Locator;
     readonly applyFilterButton: Locator;
     readonly articlesCountBadge: Locator;
     readonly articleCards: Locator;
+    readonly previewTitles: Locator;
 
     constructor(page: Page) {
         this.page = page;
@@ -37,17 +39,19 @@ export class ArticlesPage {
         this.signInSubmitButton = page.getByTestId('auth-submit');
 
         // Поиск статей
+        this.globalFeedTab = page.getByTestId('feed-tab-global');
         this.searchInput = page.getByTestId('home-search-input');
         this.applyFilterButton = page.getByTestId('home-filter-apply');
         this.articlesCountBadge = page.getByText(/^\d+ articles?$/);
         this.articleCards = page.locator('article');
+        this.previewTitles = page.getByTestId('preview-title');
     }
 
     /**
      * Переход на главную страницу раздела статей
      */
     async goto(): Promise<void> {
-        await this.page.goto('http://104.168.59.50/articles');
+        await this.page.goto('/articles');
     }
 
     /**

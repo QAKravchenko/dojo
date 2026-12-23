@@ -26,7 +26,7 @@ export class UserController {
 
   constructor(
     private readonly request: APIRequestContext,
-    baseUrl = 'http://104.168.59.50'
+    baseUrl = 'https://qadojo.fyi'
   ) {
     this.apiUrl = baseUrl;
   }

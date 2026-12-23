@@ -5,6 +5,8 @@ import {
   UserResponseData,
 } from '../controllers/UserController';
 import { SettingsPage } from '../pages/SettingsPage';
+import { EditorPage } from '../pages/EditorPage';
+import { ArticlesPage } from '../pages/ArticlesPage';
 
 export interface CreatedTestUser extends CreateUserPayload {
   token: string;
@@ -17,14 +19,17 @@ type AuthFixtures = {
   createdUser: CreatedTestUser;
   authToken: string;
   settingsPage: SettingsPage;
+  editorPage: EditorPage;
+  articlesPage: ArticlesPage;
 };
 
 export const test = base.extend<AuthFixtures>({
   // 1. Фікстура контролера користувача з власним APIRequestContext і гарантованим dispose()
   userController: async ({ playwright, baseURL }, use) => {
-    const origin = baseURL ? new URL(baseURL).origin : 'http://104.168.59.50';
+    const origin = baseURL ? new URL(baseURL).origin : 'https://qadojo.fyi';
     const apiContext = await playwright.request.newContext({
       baseURL: origin,
+      ignoreHTTPSErrors: true,
     });
 
     try {
@@ -65,7 +70,7 @@ export const test = base.extend<AuthFixtures>({
 
   // 4. Перевизначення storageState для передачі токена нового користувача в localStorage браузера
   storageState: async ({ authToken, baseURL }, use) => {
-    const origin = baseURL ? new URL(baseURL).origin : 'http://104.168.59.50';
+    const origin = baseURL ? new URL(baseURL).origin : 'https://qadojo.fyi';
 
     await use({
       cookies: [],
@@ -87,6 +92,18 @@ export const test = base.extend<AuthFixtures>({
   settingsPage: async ({ page }, use) => {
     const settingsPage = new SettingsPage(page);
     await use(settingsPage);
+  },
+
+  // 6. Фікстура Page Object для редактора та перегляду статті
+  editorPage: async ({ page }, use) => {
+    const editorPage = new EditorPage(page);
+    await use(editorPage);
+  },
+
+  // 7. Фікстура Page Object для списку статей
+  articlesPage: async ({ page }, use) => {
+    const articlesPage = new ArticlesPage(page);
+    await use(articlesPage);
   },
 });
 
